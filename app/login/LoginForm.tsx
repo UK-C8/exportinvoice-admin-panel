@@ -25,6 +25,12 @@ export default function LoginForm() {
     setLoading(true)
     setError(null)
 
+    if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+      setError('Supabase is not configured. Fill in .env.local and restart the server.')
+      setLoading(false)
+      return
+    }
+
     const supabase = createClient()
 
     const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
@@ -74,7 +80,7 @@ export default function LoginForm() {
       <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
         <label
           htmlFor="email"
-          style={{ fontSize: '13px', fontWeight: 500, color: '#0F172A' }}
+          style={{ fontSize: '13px', fontWeight: 500, color: '#000000' }}
         >
           Email Address
         </label>
@@ -103,7 +109,7 @@ export default function LoginForm() {
       <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
         <label
           htmlFor="password"
-          style={{ fontSize: '13px', fontWeight: 500, color: '#0F172A' }}
+          style={{ fontSize: '13px', fontWeight: 500, color: '#000000' }}
         >
           Password
         </label>
@@ -198,7 +204,10 @@ export default function LoginForm() {
         )}
       </button>
 
-      <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
+      <style>{`
+        @keyframes spin { to { transform: rotate(360deg); } }
+        input::placeholder { color: #1e1e1e; opacity: 1; }
+      `}</style>
     </form>
   )
 }
