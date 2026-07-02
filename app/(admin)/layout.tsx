@@ -1,5 +1,6 @@
 import AdminSidebar from '@/components/AdminSidebar'
 import AdminTopBar from '@/components/AdminTopBar'
+import ToastContainer from '@/components/Toast'
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -18,6 +19,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <AdminTopBar />
         <main style={{ flex: 1, overflowY: 'auto' }}>{children}</main>
       </div>
+      <ToastContainer />
     </div>
   )
 }
