@@ -10,6 +10,8 @@ import {
   BarChart2,
   ShieldCheck,
   LogOut,
+  Settings,
+  UserCircle,
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
@@ -20,6 +22,11 @@ const navItems = [
   { label: 'Invoices', href: '/invoices', icon: FileText },
   { label: 'Waitlist', href: '/waitlist', icon: ListChecks },
   { label: 'Analytics', href: '/analytics', icon: BarChart2 },
+]
+
+const bottomNavItems = [
+  { label: 'Settings', href: '/settings', icon: Settings },
+  { label: 'Profile', href: '/profile', icon: UserCircle },
 ]
 
 export default function AdminSidebar() {
@@ -107,6 +114,49 @@ export default function AdminSidebar() {
         </div>
 
         {navItems.map(({ label, href, icon: Icon }) => {
+          const active = isActive(href)
+          return (
+            <Link
+              key={href}
+              href={href}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '12px',
+                height: '44px',
+                borderRadius: '8px',
+                padding: '0 12px',
+                marginBottom: '4px',
+                textDecoration: 'none',
+                backgroundColor: active ? '#1B3A6B' : 'transparent',
+                borderLeft: active ? '3px solid #C9922A' : '3px solid transparent',
+                color: active ? '#ffffff' : '#94A3B8',
+                fontSize: '14px',
+                fontWeight: 500,
+                transition: 'background-color 0.15s, color 0.15s',
+              }}
+              onMouseEnter={(e) => {
+                if (!active) {
+                  e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.06)'
+                  e.currentTarget.style.color = '#CBD5E1'
+                }
+              }}
+              onMouseLeave={(e) => {
+                if (!active) {
+                  e.currentTarget.style.backgroundColor = 'transparent'
+                  e.currentTarget.style.color = '#94A3B8'
+                }
+              }}
+            >
+              <Icon size={20} />
+              {label}
+            </Link>
+          )
+        })}
+
+        <div style={{ height: '1px', backgroundColor: 'rgba(255,255,255,0.08)', margin: '8px 0' }} />
+
+        {bottomNavItems.map(({ label, href, icon: Icon }) => {
           const active = isActive(href)
           return (
             <Link

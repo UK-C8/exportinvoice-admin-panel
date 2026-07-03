@@ -275,7 +275,7 @@ export default function UsersTableClient({ users: initialUsers, total, page, per
       </div>
 
       {/* Table */}
-      <div style={{ backgroundColor: '#fff', border: '1px solid #E2E8F0', borderRadius: '8px', overflow: 'hidden' }}>
+      <div style={{ backgroundColor: '#fff', border: '1px solid #E2E8F0', borderRadius: '8px', overflow: 'visible' }}>
         {users.length === 0 ? (
           <div style={{ padding: '120px 0', textAlign: 'center' }}>
             <Users size={48} color="#E2E8F0" style={{ marginBottom: '12px' }} />
