@@ -30,6 +30,7 @@ function formatDate(date: Date): string {
 export default function AdminTopBar() {
   const pathname = usePathname()
   const [email, setEmail] = useState<string | null>(null)
+  const [now, setNow] = useState(new Date())
 
   useEffect(() => {
     const supabase = createClient()
@@ -38,8 +39,13 @@ export default function AdminTopBar() {
     })
   }, [])
 
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 1000)
+    return () => clearInterval(timer)
+  }, [])
+
   const title = getTitle(pathname)
-  const dateStr = formatDate(new Date())
+  const dateStr = formatDate(now)
   const avatarLetter = email ? email[0].toUpperCase() : 'A'
 
   return (
